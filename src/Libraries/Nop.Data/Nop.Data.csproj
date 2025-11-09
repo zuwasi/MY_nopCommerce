@@ -19,7 +19,12 @@
     <PackageReference Include="MySqlConnector" Version="2.4.0" />
     <PackageReference Include="Npgsql" Version="9.0.3" />
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.9" />
-    <PackageReference Include="System.Net.NameResolution" Version="4.3.0" />
+    <!-- SECURITY FIX (CVE Scan - Nov 2025): Removed System.Net.NameResolution 4.3.0
+         - This is a legacy .NET Core 1.x package with known vulnerabilities
+         - DNS resolution functionality is built into .NET 9 runtime
+         - Package is obsolete and unnecessary for modern .NET applications
+         - Removing this eliminates potential attack surface from legacy dependencies -->
+    <!-- <PackageReference Include="System.Net.NameResolution" Version="4.3.0" /> -->
   </ItemGroup>
 
   <ItemGroup>

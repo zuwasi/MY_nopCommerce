@@ -7,7 +7,21 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <!-- Since we are constantly updating dependent packages, we decided to disable warnings: "A package restored for your project has a known vulnerability" (nu1901-nu1904). For more information, see this article https://learn.microsoft.com/nuget/reference/errors-and-warnings/nu1901-nu1904-->
-    <NoWarn>NU1901;NU1902;NU1903;NU1904</NoWarn>
+    <!-- SECURITY FIX (CVE Scan - Nov 2025): ENABLED vulnerability warnings
+         ORIGINAL SETTING (INSECURE): Warnings NU1901-NU1904 were suppressed, hiding known vulnerabilities
+         NEW SETTING (SECURE): Warnings are now visible to ensure security issues are addressed
+         
+         Why this matters:
+         - NU1901-NU1904 warn about packages with known security vulnerabilities
+         - Suppressing these warnings hides critical security issues from developers
+         - Keeping vulnerabilities visible ensures they are tracked and remediated
+         
+         If you need to temporarily suppress specific warnings, use Directory.Packages.props
+         or suppress at the package level, never globally.
+         
+         Original suppressed setting (DO NOT RE-ENABLE):
+         <NoWarn>NU1901;NU1902;NU1903;NU1904</NoWarn>
+         
+         For more information: https://learn.microsoft.com/nuget/reference/errors-and-warnings/nu1901-nu1904 -->
   </PropertyGroup>
 </Project>
